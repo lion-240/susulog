@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>すすログ ｜ 自分だけのラーメン記録</title>
+<meta name="theme-color" content="#efb72e">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/dela-gothic-one/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/mochiy-pop-one/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/kaisei-decol/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/kaisei-decol/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/shippori-mincho-b1/800.css">
+<style>
+:root{
+  --red:#b81f1b; --red-d:#7d140f; --ink:#1c1815; --navy:#1e2d58; --yellow:#efb72e;
+  --speck:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .97 0 0 0 0 .9 0 0 0 7 -5.1'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23s)' opacity='.3'/%3E%3C/svg%3E"); --paper:#fdf8ec; --paper-d:#e9dcc1; --white:#fffbf2;
+  --pop:"Dela Gothic One","Hiragino Sans","Noto Sans JP",sans-serif;
+  /* 雷紋（ラーメン丼のふちの模様） */
+  --raimon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M3 21V3h18v14H8V8h8v5h-3' fill='none' stroke='%23fbf6e9' stroke-width='2.6' stroke-linecap='square'/%3E%3C/svg%3E");
+  --raimon-red:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M3 21V3h18v14H8V8h8v5h-3' fill='none' stroke='%23b81f1b' stroke-width='2.6' stroke-linecap='square'/%3E%3C/svg%3E");
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;overflow-x:hidden}
+body{
+  font-family:"Kaisei Decol","Hiragino Mincho ProN","Yu Mincho",serif;
+  font-weight:500;color:var(--ink);min-height:100vh;
+  background-color:var(--paper);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .3 0 0 0 0 .15 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cg transform='translate%2830 30%29 scale%281.9%29'%3E%3Cpath d='M0.0 -10.0A3.8 3.8 0 0 1 5.9 -8.1A3.8 3.8 0 0 1 9.5 -3.1A3.8 3.8 0 0 1 9.5 3.1A3.8 3.8 0 0 1 5.9 8.1A3.8 3.8 0 0 1 0.0 10.0A3.8 3.8 0 0 1 -5.9 8.1A3.8 3.8 0 0 1 -9.5 3.1A3.8 3.8 0 0 1 -9.5 -3.1A3.8 3.8 0 0 1 -5.9 -8.1A3.8 3.8 0 0 1 0.0 -10.0Z' fill='%23fbf6e9' fill-opacity='.6' stroke='%23b81f1b' stroke-opacity='.2' stroke-width='.6' stroke-linejoin='round'/%3E%3Cpath d='M0.6 0.0L0.7 0.2L0.7 0.5L0.6 0.8L0.3 1.1L0.0 1.2L-0.4 1.3L-0.9 1.2L-1.3 1.0L-1.7 0.5L-1.9 0.0L-1.9 -0.6L-1.7 -1.3L-1.3 -1.8L-0.7 -2.3L-0.0 -2.5L0.8 -2.5L1.6 -2.2L2.3 -1.7L2.9 -0.9L3.1 -0.0L3.1 1.0L2.8 2.0L2.1 2.9L1.1 3.5L-0.0 3.8L-1.2 3.7L-2.4 3.3L-3.4 2.4L-4.1 1.3L-4.4 0.0L-4.3 -1.4L-3.8 -2.7L-2.8 -3.9L-1.5 -4.7L-0.0 -5.1L1.6 -4.9L3.1 -4.3L4.4 -3.2L5.3 -1.7L5.7 -0.0L5.5 1.8L4.8 3.5L3.6 4.9L1.9 5.9' fill='none' stroke='%23b81f1b' stroke-opacity='.24' stroke-width='.9' stroke-linecap='round'/%3E%3C/g%3E%3Cg transform='translate%2890 90%29 scale%281.9%29'%3E%3Cpath d='M0.0 -10.0A3.8 3.8 0 0 1 5.9 -8.1A3.8 3.8 0 0 1 9.5 -3.1A3.8 3.8 0 0 1 9.5 3.1A3.8 3.8 0 0 1 5.9 8.1A3.8 3.8 0 0 1 0.0 10.0A3.8 3.8 0 0 1 -5.9 8.1A3.8 3.8 0 0 1 -9.5 3.1A3.8 3.8 0 0 1 -9.5 -3.1A3.8 3.8 0 0 1 -5.9 -8.1A3.8 3.8 0 0 1 0.0 -10.0Z' fill='%23fbf6e9' fill-opacity='.6' stroke='%23b81f1b' stroke-opacity='.2' stroke-width='.6' stroke-linejoin='round'/%3E%3Cpath d='M0.6 0.0L0.7 0.2L0.7 0.5L0.6 0.8L0.3 1.1L0.0 1.2L-0.4 1.3L-0.9 1.2L-1.3 1.0L-1.7 0.5L-1.9 0.0L-1.9 -0.6L-1.7 -1.3L-1.3 -1.8L-0.7 -2.3L-0.0 -2.5L0.8 -2.5L1.6 -2.2L2.3 -1.7L2.9 -0.9L3.1 -0.0L3.1 1.0L2.8 2.0L2.1 2.9L1.1 3.5L-0.0 3.8L-1.2 3.7L-2.4 3.3L-3.4 2.4L-4.1 1.3L-4.4 0.0L-4.3 -1.4L-3.8 -2.7L-2.8 -3.9L-1.5 -4.7L-0.0 -5.1L1.6 -4.9L3.1 -4.3L4.4 -3.2L5.3 -1.7L5.7 -0.0L5.5 1.8L4.8 3.5L3.6 4.9L1.9 5.9' fill='none' stroke='%23b81f1b' stroke-opacity='.24' stroke-width='.9' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E");
+  padding-bottom:calc(96px + env(safe-area-inset-bottom));
+}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px}
+
+/* ===== header (レトロポスター風) ===== */
+header{background:var(--yellow) var(--speck);position:relative}
+.raimon{height:16px;background:var(--raimon-red) repeat-x center/16px 16px;border-top:3px double var(--red);border-bottom:3px double var(--red);box-sizing:content-box;margin:0}
+.hd{max-width:560px;margin:0 auto;padding:8px 16px 10px;text-align:center;position:relative}
+.logo-box svg{width:100%;max-width:230px;display:block;margin:0 auto;filter:drop-shadow(3px 2px 0 rgba(30,45,88,.28))}
+.hd .tagline{display:inline-block;margin-top:6px;font-size:12px;letter-spacing:.2em;font-weight:700;background:var(--navy);color:var(--white);padding:3px 12px;border-radius:2px;font-size:11px;margin-top:2px}
+.corner{position:absolute;width:20px;height:20px;border:4px double var(--red)}
+.corner.tl{top:10px;left:10px;border-right:none;border-bottom:none}
+.corner.tr{top:10px;right:10px;border-left:none;border-bottom:none}
+.corner.bl{bottom:10px;left:10px;border-right:none;border-top:none}
+.corner.br{bottom:10px;right:10px;border-left:none;border-top:none}
+/* かすれた印刷風ザラザラ */
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.22;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='1' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .35 0 0 0 0 .2 0 0 0 .5 -.12'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23g)'/%3E%3C/svg%3E")}
+
+/* ===== common ===== */
+.view{display:none;padding-top:20px}
+.view.on{display:block}
+h2{font-family:var(--pop);font-weight:400;font-size:24px;margin:4px 0 14px;display:flex;align-items:center;gap:10px;color:var(--ink)}
+h2 .hl{background:var(--red);color:var(--white);padding:2px 10px;border-radius:3px}
+h2::after{content:"";flex:1;height:7px;border-top:2px solid var(--red);border-bottom:2px solid var(--red)}
+h2 .hl{box-shadow:3px 3px 0 var(--navy);background:var(--red) var(--speck);text-shadow:2px 1px 0 rgba(239,183,46,.75)}
+.btn{
+  border:2.5px solid var(--ink);font:inherit;font-weight:700;cursor:pointer;border-radius:8px;padding:12px 16px;
+  background:var(--red);color:var(--white);letter-spacing:.08em;box-shadow:3px 3px 0 var(--ink);
+}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn.ghost{background:var(--white);color:var(--ink)}
+.btn.black{background:var(--navy)}
+.btn.full{width:100%}
+.btn.big{font-family:var(--pop);font-weight:400;font-size:20px;padding:14px}
+
+/* chips */
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:2px solid var(--ink);background:var(--white);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700;cursor:pointer;user-select:none}
+.chip.on{background:var(--red);color:var(--white);border-color:var(--red);box-shadow:2px 2px 0 var(--yellow)}
+.filter{overflow-x:auto;flex-wrap:nowrap;padding-bottom:6px;margin-bottom:10px;scrollbar-width:none}
+.filter::-webkit-scrollbar{display:none}
+.filter .chip{white-space:nowrap}
+
+/* naruto rating */
+.nr{display:inline-flex;gap:2px;vertical-align:middle}
+.nr svg{width:17px;height:17px}
+
+/* ===== 券売機風の集計 ===== */
+.machine{background:var(--navy) var(--speck);border-radius:4px;padding:10px;margin-bottom:16px;box-shadow:4px 4px 0 var(--red);outline:3px double var(--paper);outline-offset:-7px}
+.machine .disp{display:flex;gap:8px}
+.machine .cell{flex:1;background:#14203f;border-radius:3px;padding:8px 4px;text-align:center;border:1px solid #34477a}
+.machine .cell b{display:block;font-family:var(--pop);font-weight:400;font-size:26px;color:var(--yellow);text-shadow:0 0 8px rgba(255,190,40,.5);line-height:1.1}
+.machine .cell span{font-size:11px;color:#d9cdb8;letter-spacing:.1em}
+.machine .lbl{color:#d9cdb8;font-size:10px;letter-spacing:.3em;text-align:center;margin-bottom:6px;font-family:var(--pop)}
+
+/* ===== 食券 ===== */
+.list{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+.ticket{
+  position:relative;display:flex;cursor:pointer;background:var(--white);border-radius:6px;
+  filter:drop-shadow(3px 3px 0 var(--ink));
+  -webkit-mask:radial-gradient(circle 9px at 96px 0,transparent 98%,#000) top/100% 51% no-repeat,
+               radial-gradient(circle 9px at 96px 100%,transparent 98%,#000) bottom/100% 51% no-repeat;
+          mask:radial-gradient(circle 9px at 96px 0,transparent 98%,#000) top/100% 51% no-repeat,
+               radial-gradient(circle 9px at 96px 100%,transparent 98%,#000) bottom/100% 51% no-repeat;
+}
+.ticket .stub{
+  width:96px;flex-shrink:0;background:var(--red) var(--speck);color:var(--white);display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:6px;padding:10px 6px;border-right:2px dashed var(--white);
+}
+.ticket .stub .ph{width:72px;height:72px;border-radius:50%;background:var(--white) center/cover;border:3px solid var(--white);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.ticket .stub .ph svg{width:54px;height:50px}
+.ticket .stub small{font-family:var(--pop);font-size:12px;letter-spacing:.3em}
+.ticket .main{flex:1;min-width:0;padding:12px 14px 12px 16px;display:flex;flex-direction:column;gap:3px;
+  background:repeating-linear-gradient(0deg,transparent 0 23px,rgba(215,38,30,.06) 23px 24px)}
+.ticket .main{position:relative}
+.ticket .main::before{content:"";position:absolute;inset:6px 6px 6px 8px;border:3px double rgba(215,38,30,.45);border-radius:2px;pointer-events:none}
+.ticket .top{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:#7b6e60;letter-spacing:.08em}
+.ticket .nm{font-family:var(--pop);color:var(--ink);text-shadow:1.5px 1px 0 rgba(239,183,46,.7);font-weight:400;font-size:19px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ticket .menu{font-size:12px;color:#6b5f52;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ticket .praise{font-size:12px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tag{display:inline-block;background:var(--navy);color:var(--white);font-size:11px;padding:2px 8px;border-radius:3px;font-weight:700}
+.ticket.stamped .praise,.ticket.stamped .nm{padding-right:50px}
+.stamp{
+  
+  position:absolute;right:10px;bottom:8px;font-family:var(--pop);font-size:12px;color:var(--red);
+  border:2.5px solid var(--red);border-radius:50%;width:54px;height:54px;display:flex;align-items:center;justify-content:center;
+  text-align:center;line-height:1.1;transform:rotate(-14deg);opacity:.85;background:rgba(255,253,247,.6)
+}
+
+.empty{text-align:center;padding:22px 14px 24px;background:var(--white);border:3px double var(--red);border-radius:6px;box-shadow:4px 4px 0 var(--navy);position:relative}
+.empty::before{content:"";position:absolute;inset:6px;border:1px solid rgba(184,31,27,.35);pointer-events:none}
+.empty svg{width:150px;height:135px}
+.empty p{font-family:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;font-weight:800;font-size:26px;margin:8px 0 4px;color:var(--ink);letter-spacing:.04em}
+
+/* ===== form ===== */
+.card{background:var(--white);border:2.5px solid var(--ink);border-radius:6px;outline:1px solid rgba(184,31,27,.3);outline-offset:-7px;padding:14px;margin-bottom:14px;box-shadow:3px 3px 0 var(--ink)}
+.card-h{font-family:var(--pop);font-size:14px;color:var(--red);text-shadow:1px 1px 0 rgba(239,183,46,.8);margin:0 0 10px;letter-spacing:.1em}
+label.lb{display:block;font-weight:700;color:var(--navy);font-size:13px;margin:0 0 6px;letter-spacing:.05em}
+label.lb small{font-weight:500;color:#8a7766}
+.field{margin-bottom:16px}
+.field:last-child{margin-bottom:0}
+input[type=text],input[type=date],textarea{
+  width:100%;font:inherit;font-size:16px;padding:10px 12px;border:2px solid #d4c4a6;border-radius:8px;background:#fff;color:var(--ink)
+}
+input:focus,textarea:focus{outline:none;border-color:var(--red)}
+textarea{min-height:74px;resize:vertical}
+.photo-in{
+  display:flex;align-items:center;justify-content:center;flex-direction:column;
+  aspect-ratio:1/1;max-width:220px;margin:0 auto;border:3px dashed #d4c4a6;border-radius:50%;
+  background:#fff center/cover;cursor:pointer;color:#8a7766;font-size:13px;gap:2px;position:relative
+}
+.photo-in::after{content:"";position:absolute;inset:-12px;border-radius:50%;border:8px solid transparent;
+  background:var(--raimon-red) repeat center/12px 12px;-webkit-mask:radial-gradient(circle,transparent 61%,#000 62%);mask:radial-gradient(circle,transparent 61%,#000 62%);opacity:.9}
+.photo-in.has{border-style:solid;border-color:var(--white)}
+.photo-in.has span{display:none}
+.rate-row{display:flex;align-items:center;justify-content:space-between;padding:7px 0;border-bottom:2px dotted #e3d6bd}
+.rate-row:last-child{border-bottom:none}
+.rate-row .k{font-family:var(--pop);font-size:16px}
+.rate{display:flex;gap:3px}
+.rate button{border:none;background:none;padding:0;cursor:pointer;width:30px;height:30px}
+.rate button svg{width:30px;height:30px;transition:transform .15s}
+.rate button:active svg{transform:scale(1.25) rotate(40deg)}
+.switch{display:flex;align-items:center;justify-content:space-between}
+.tog{width:54px;height:30px;border-radius:999px;background:#d4c4a6;position:relative;border:2px solid var(--ink);cursor:pointer;transition:.2s}
+.tog::after{content:"";position:absolute;top:2px;left:2px;width:22px;height:22px;border-radius:50%;background:#fff;border:2px solid var(--ink);transition:.2s;box-sizing:border-box}
+.tog.on{background:var(--red)}
+.tog.on::after{left:26px}
+.add-top{display:flex;gap:6px;margin-top:10px}
+.add-top input{flex:1}
+.add-top button{flex-shrink:0;padding:10px 14px}
+
+/* ===== zukan ===== */
+.search{margin-bottom:10px}
+.term{background:var(--white);border:2.5px solid var(--ink);border-radius:10px;margin-bottom:12px;overflow:hidden;box-shadow:3px 3px 0 var(--ink)}
+.term .th{background:var(--red) var(--speck);border-bottom:3px double var(--paper);color:var(--white);padding:8px 12px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.term .t{font-family:var(--pop);font-size:19px}
+.term .r{font-size:11px;opacity:.85}
+.term .c{margin-left:auto;font-size:11px;background:var(--yellow);color:var(--navy);padding:1px 8px;border-radius:999px;font-weight:700}
+.term p{margin:0;padding:10px 12px 0;font-size:14px;line-height:1.75}
+.term .tip{margin:8px 12px 0;font-size:12px;background:var(--paper);padding:8px 9px;border-radius:2px;display:flex;gap:8px;align-items:flex-start;border:1px solid #e3d6bd}
+.term .tip b{flex-shrink:0;font-family:var(--pop);font-weight:400;font-size:15px;color:var(--red);border:2px solid var(--red);width:28px;height:28px;display:flex;align-items:center;justify-content:center;outline:1px solid var(--red);outline-offset:2px;margin:2px}
+.term .pad{height:12px}
+
+/* ===== 券売機ボタン風タブ ===== */
+nav{
+  position:fixed;background:var(--navy) var(--speck) !important;left:0;right:0;bottom:0;background:var(--ink);z-index:20;
+  padding:10px 12px calc(10px + env(safe-area-inset-bottom));border-top:none;
+}
+nav::before{content:"";position:absolute;left:0;right:0;top:-12px;height:12px;background:repeating-conic-gradient(var(--red) 0 25%,var(--paper) 0 50%) 0 0/12px 12px}
+nav .in{display:flex;max-width:560px;margin:0 auto;gap:8px}
+nav button{
+  flex:1;border:none;font:inherit;cursor:pointer;border-radius:6px;padding:8px 0 7px;
+  background:linear-gradient(#f9f3e6,#e6d9bf);color:var(--ink);font-weight:700;font-size:12px;
+  display:flex;flex-direction:column;align-items:center;gap:3px;box-shadow:0 4px 0 #8c7d66;position:relative
+}
+nav button .ic{font-family:var(--pop);font-size:15px;line-height:1}
+nav button::before{content:"";position:absolute;top:5px;right:6px;width:7px;height:7px;border-radius:50%;background:#6b5f52}
+nav button.on{background:linear-gradient(#d6352c,var(--red));color:var(--white);box-shadow:0 4px 0 var(--red-d)}
+nav button.on::before{background:var(--yellow);box-shadow:0 0 6px var(--yellow)}
+nav button:active{transform:translateY(3px);box-shadow:0 1px 0 #8c7d66}
+
+/* ===== modal ===== */
+.modal{position:fixed;inset:0;background:rgba(28,24,21,.65);display:none;align-items:flex-end;justify-content:center;z-index:30}
+.modal.on{display:flex}
+.sheet{background:var(--paper);width:100%;max-width:560px;max-height:90vh;overflow-y:auto;border-radius:16px 16px 0 0;
+  padding:0 0 calc(20px + env(safe-area-inset-bottom));animation:up .25s ease;border-top:5px solid var(--red)}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.sheet .hero{height:230px;background:var(--red) var(--speck);background-size:cover;border-bottom:4px double var(--yellow);position:relative;display:flex;align-items:center;justify-content:center}
+.sheet .hero svg{width:170px;height:155px}
+.sheet .close{position:absolute;top:10px;right:10px;width:38px;height:38px;border-radius:50%;border:2.5px solid var(--ink);background:var(--white);color:var(--ink);font-size:16px;font-weight:700;cursor:pointer}
+.sheet .body{padding:16px}
+.sheet .nm{font-family:var(--pop);font-weight:400;font-size:27px;color:var(--red);text-shadow:2px 1px 0 rgba(239,183,46,.8);margin:4px 0 0;line-height:1.25}
+.sheet .sec{margin-top:16px}
+.sheet .sec h4{margin:0 0 6px;font-family:var(--pop);font-weight:400;font-size:13px;letter-spacing:.15em;color:var(--red)}
+.sheet .sec p{margin:0;line-height:1.75;white-space:pre-wrap}
+.praise-box{background:var(--white);border:2.5px solid var(--ink);border-radius:10px;padding:16px 14px 12px;position:relative;box-shadow:3px 3px 0 var(--red)}
+.praise-box::before{content:"褒めポイント";position:absolute;top:-12px;left:12px;background:var(--red);color:var(--white);font-family:var(--pop);font-size:12px;padding:2px 10px;border-radius:999px}
+.row-btn{display:flex;gap:10px;margin-top:20px}
+.row-btn .btn{flex:1}
+
+.toast{position:fixed;left:50%;bottom:120px;transform:translateX(-50%) translateY(20px);background:var(--navy) var(--speck);outline:2px solid var(--yellow);outline-offset:-5px;color:var(--white);padding:10px 18px;border-radius:999px;font-size:14px;font-weight:700;opacity:0;transition:.25s;z-index:40;pointer-events:none;white-space:nowrap;border:2px solid var(--red)}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="raimon"></div>
+  <div class="hd">
+    <div class="logo-box"><svg viewBox="0 0 360 170" role="img" aria-label="すすログ"><defs><filter id="worn"><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -9 7.4"/><feComposite in="SourceGraphic" operator="in"/></filter></defs><g filter="url(#worn)">
+<path d="M44 34 Q180 6 316 34 L316 46 Q342 85 316 124 L316 136 Q180 164 44 136 L44 124 Q18 85 44 46 Z" fill="#7d140f" transform="translate(4 5)"/>
+<path d="M44 34 Q180 6 316 34 L316 46 Q342 85 316 124 L316 136 Q180 164 44 136 L44 124 Q18 85 44 46 Z" fill="#b81f1b"/>
+<path d="M56 44 Q180 19 304 44 L304 52 Q326 85 304 118 L304 126 Q180 151 56 126 L56 118 Q34 85 56 52 Z" fill="none" stroke="#fbf6e9" stroke-width="3"/>
+<path d="M63 50 Q180 27 297 50 L297 57 Q316 85 297 113 L297 120 Q180 143 63 120 L63 113 Q44 85 63 57 Z" fill="none" stroke="#fbf6e9" stroke-width="1.2"/>
+<text x="180" y="59" text-anchor="middle" font-family="Dela Gothic One, Hiragino Sans, sans-serif" font-size="11" fill="#fbf6e9" letter-spacing="5">ずずっと一杯</text>
+<text x="180" y="104" text-anchor="middle" font-family="Dela Gothic One, Hiragino Sans, sans-serif" font-size="46" fill="#fbf6e9" textLength="196" lengthAdjust="spacingAndGlyphs">すすログ</text>
+<text x="180" y="121" text-anchor="middle" font-family="Dela Gothic One, Hiragino Sans, sans-serif" font-size="11" fill="#fbf6e9" letter-spacing="5">ラーメン記録帳</text>
+</g></svg></div>
+    <div class="tagline">すすった一杯を、ぜんぶ記録。</div>
+  </div>
+  <div class="raimon"></div>
+</header>
+
+<main class="wrap">
+
+  <!-- 一覧 -->
+  <section id="v-list" class="view on">
+    <div class="machine">
+      <div class="lbl">— TODAY'S RECORD —</div>
+      <div class="disp">
+        <div class="cell"><b id="st-count">0</b><span>すすった杯</span></div>
+        <div class="cell"><b id="st-shop">0</b><span>行った店</span></div>
+        <div class="cell"><b id="st-again">0</b><span>また行く</span></div>
+      </div>
+    </div>
+    <div class="chips filter" id="filter"></div>
+    <div class="list" id="list"></div>
+  </section>
+
+  <!-- 記録する -->
+  <section id="v-add" class="view">
+    <h2><span class="hl" id="form-title">食券を発行</span></h2>
+
+    <div class="card">
+      <div class="field" style="padding:14px 0 6px">
+        <label class="photo-in" id="photo-in">
+          <span style="font-size:30px">📷</span>
+          <span>どんぶり写真を追加</span>
+          <input type="file" accept="image/*" id="photo" hidden>
+        </label>
+      </div>
+      <div class="field">
+        <label class="lb">店名</label>
+        <input type="text" id="f-name" placeholder="例：らーめん ○○屋">
+      </div>
+      <div class="field">
+        <label class="lb">メニュー名 <small>（任意）</small></label>
+        <input type="text" id="f-menu" placeholder="例：特製醤油らーめん">
+      </div>
+      <div class="field">
+        <label class="lb">すすった日</label>
+        <input type="date" id="f-date">
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="field">
+        <label class="lb">ジャンル</label>
+        <div class="chips" id="f-genre"></div>
+      </div>
+      <div class="field">
+        <label class="lb">麺のかたさ</label>
+        <div class="chips" id="f-kata"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-h">なると評価 🍥</div>
+      <div id="f-rates"></div>
+    </div>
+
+    <div class="card">
+      <div class="field">
+        <label class="lb">トッピング <small>（タップで選ぶ）</small></label>
+        <div class="chips" id="f-top"></div>
+        <div class="add-top">
+          <input type="text" id="f-top-new" placeholder="ほかのトッピング">
+          <button class="btn black" type="button" id="f-top-add">追加</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="field">
+        <label class="lb">褒めポイント</label>
+        <textarea id="f-praise" placeholder="例：スープの一口目の香りがすごい。味玉の黄身がとろとろ。"></textarea>
+      </div>
+      <div class="field">
+        <label class="lb">メモ <small>（次はこうしたい、など）</small></label>
+        <textarea id="f-memo" placeholder="例：次は味濃いめで頼む。ライス必須。"></textarea>
+      </div>
+      <div class="field switch">
+        <label class="lb" style="margin:0">また行きたい！</label>
+        <button class="tog" type="button" id="f-again"></button>
+      </div>
+    </div>
+
+    <button class="btn full big" id="save">ずずっと記録する</button>
+    <button class="btn ghost full" id="cancel" style="margin-top:12px;display:none">編集をやめる</button>
+    <div style="height:20px"></div>
+  </section>
+
+  <!-- 図鑑 -->
+  <section id="v-zukan" class="view">
+    <h2><span class="hl">らーめん用語図鑑</span></h2>
+    <p style="margin:-4px 0 12px;font-size:13px;color:#6b5f52">これを知っておけば、ラーメン通と話せる。</p>
+    <input type="text" class="search" id="z-search" placeholder="🔍 用語をさがす（例：家系、背脂）">
+    <div class="chips filter" id="z-filter"></div>
+    <div id="zukan"></div>
+  </section>
+
+</main>
+
+<nav>
+  <div class="in">
+    <button class="on" data-v="list"><span class="ic">食券</span>記録一覧</button>
+    <button data-v="add"><span class="ic">＋発行</span>記録する</button>
+    <button data-v="zukan"><span class="ic">図鑑</span>用語図鑑</button>
+  </div>
+</nav>
+
+<div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ---------- data ---------- */
+const GENRES = ["醤油","味噌","塩","豚骨","家系","二郎系","鶏白湯","魚介・煮干し","つけ麺","まぜそば・油そば","担々麺","その他"];
+const KATA = ["やわめ","普通","カタメ","バリカタ"];
+const RATES = [["soup","スープ"],["men","麺"],["gu","具"],["total","総合"]];
+const TOPS = ["チャーシュー","味玉","メンマ","ネギ","海苔","もやし","ほうれん草","背脂","にんにく","コーン","バター","ナルト","岩のり","辛味"];
+
+const ZUKAN = [
+  {t:"家系",r:"いえけい",c:"ジャンル",d:"横浜の「吉村家」が元祖。豚骨醤油のスープに鶏油（チーユ）、太めのストレート麺、ほうれん草・海苔・チャーシューが定番。",tip:"注文時に「麺のかたさ・味の濃さ・油の量」を選べる店が多い。最初は全部「普通」でOK。"},
+  {t:"二郎系",r:"じろうけい",c:"ジャンル",d:"「ラーメン二郎」とその影響を受けた店のスタイル。極太麺、山盛りの野菜、分厚い豚、にんにくが特徴でボリューム満点。",tip:"店員さんに「ニンニク入れますか？」と聞かれたら、トッピングを伝える合図。"},
+  {t:"コール",r:"こーる",c:"注文",d:"二郎系で無料トッピングを伝えること。「ヤサイ」「ニンニク」「アブラ」「カラメ」など。「マシ」で多め、「マシマシ」でさらに多め。",tip:"迷ったら「そのままで」でも大丈夫。初回は少なめが安心。"},
+  {t:"豚骨",r:"とんこつ",c:"スープ",d:"豚の骨を長時間炊いて作る白濁スープ。博多・久留米など九州が有名。細いストレート麺と合わせることが多い。"},
+  {t:"鶏白湯",r:"とりぱいたん",c:"スープ",d:"鶏ガラなどを強火で炊いた、白くてとろっとした鶏スープ。豚骨よりクリーミーでやさしい味わいのことが多い。"},
+  {t:"清湯・白湯",r:"ちんたん・ぱいたん",c:"スープ",d:"清湯は澄んだスープ、白湯は白く濁ったスープ。骨などを弱火で炊くと澄み、強火で炊くと白く濁る。"},
+  {t:"淡麗系",r:"たんれいけい",c:"スープ",d:"澄んだスープであっさり上品な味わいのラーメン。素材のだしや香りを楽しむタイプ。"},
+  {t:"魚介系・ニボ",r:"ぎょかいけい",c:"スープ",d:"かつお節や煮干しなど魚のだしを効かせたスープ。煮干しが強いものは「ニボ系」「セメント系（濃厚煮干し）」と呼ばれることも。"},
+  {t:"Wスープ",r:"だぶるすーぷ",c:"スープ",d:"動物系（豚・鶏）と魚介系のスープを合わせたもの。コクと香りのいいとこ取り。"},
+  {t:"背脂",r:"せあぶら",c:"トッピング",d:"豚の背中の脂。スープの表面に浮かべてコクと甘みを足す。「背脂チャッチャ系」はザルで振りかけるスタイル。"},
+  {t:"鶏油",r:"ちーゆ",c:"トッピング",d:"鶏の脂を香りよく仕上げた油。家系や醤油ラーメンで香りづけに使われる黄色い油。"},
+  {t:"味玉",r:"あじたま",c:"トッピング",d:"半熟ゆで卵をタレに漬けたもの。黄身のとろけ具合と味の染み方で店の実力がわかる…と言う人も。"},
+  {t:"チャーシュー",r:"ちゃーしゅー",c:"トッピング",d:"煮豚や焼き豚。最近は低温調理のピンク色の「レアチャーシュー」や、表面を焼いた「炙りチャーシュー」も人気。"},
+  {t:"メンマ",r:"めんま",c:"トッピング",d:"タケノコを発酵させて味付けしたもの。太くて長い「穂先メンマ」「極太メンマ」を出す店も。"},
+  {t:"かたさ",r:"かたさ",c:"注文",d:"麺のゆで加減。やわめ→普通→カタメ→バリカタ→ハリガネ→粉落とし の順に硬くなる（主に豚骨・家系）。",tip:"ゆで時間が短いほど硬い。スープに浸かると柔らかくなるので、早く食べたい人はカタメ向き。"},
+  {t:"替え玉",r:"かえだま",c:"注文",d:"麺だけを追加で注文すること。博多豚骨の文化。スープを残しておいて麺を入れてもらう。",tip:"替え玉の前にスープを飲みすぎないのがコツ。"},
+  {t:"加水率",r:"かすいりつ",c:"麺",d:"麺を作るときの水の割合。低加水はパツッとした歯切れ、高加水はもちもちツルツル。"},
+  {t:"ちぢれ麺・ストレート麺",r:"ちぢれめん",c:"麺",d:"ちぢれ麺はスープがよく絡み、ストレート麺はすすり心地がなめらか。味噌にはちぢれ、豚骨にはストレートが多い。"},
+  {t:"全粒粉",r:"ぜんりゅうふん",c:"麺",d:"小麦を丸ごと挽いた粉。麺に茶色いつぶつぶが見え、小麦の香りが強くなる。"},
+  {t:"天地返し",r:"てんちがえし",c:"食べ方",d:"二郎系で、上の野菜と下の麺をひっくり返すこと。麺が伸びるのを防いで、野菜にスープを絡める。"},
+  {t:"スープ割り",r:"すーぷわり",c:"食べ方",d:"つけ麺を食べ終わったあと、残ったつけ汁に温かいだしを足して飲めるようにすること。お店の人に頼む。"},
+  {t:"卓上調味料",r:"たくじょう",c:"食べ方",d:"テーブルに置いてある調味料。家系ならおろしにんにく・豆板醤・酢、豚骨なら紅しょうが・高菜・ごまなど。",tip:"まずはそのまま半分食べて、後半で味変するのが定番の楽しみ方。"},
+  {t:"まぜそば・油そば",r:"まぜそば",c:"ジャンル",d:"スープがなく、底のタレと油を麺に混ぜて食べるスタイル。途中で酢やラー油を足すのが定番。"},
+  {t:"中華そば",r:"ちゅうかそば",c:"ジャンル",d:"昔ながらの醤油ラーメンを指すことが多い呼び方。あっさりしたスープにちぢれ麺、なると・メンマ・チャーシュー。"},
+];
+
+/* ---------- svg parts ---------- */
+const NARUTO_S = "M0.0 -10.0A3.8 3.8 0 0 1 5.9 -8.1A3.8 3.8 0 0 1 9.5 -3.1A3.8 3.8 0 0 1 9.5 3.1A3.8 3.8 0 0 1 5.9 8.1A3.8 3.8 0 0 1 0.0 10.0A3.8 3.8 0 0 1 -5.9 8.1A3.8 3.8 0 0 1 -9.5 3.1A3.8 3.8 0 0 1 -9.5 -3.1A3.8 3.8 0 0 1 -5.9 -8.1A3.8 3.8 0 0 1 0.0 -10.0Z", NARUTO_P = "M0.6 0.0L0.7 0.2L0.7 0.5L0.6 0.8L0.3 1.1L0.0 1.2L-0.4 1.3L-0.9 1.2L-1.3 1.0L-1.7 0.5L-1.9 0.0L-1.9 -0.6L-1.7 -1.3L-1.3 -1.8L-0.7 -2.3L-0.0 -2.5L0.8 -2.5L1.6 -2.2L2.3 -1.7L2.9 -0.9L3.1 -0.0L3.1 1.0L2.8 2.0L2.1 2.9L1.1 3.5L-0.0 3.8L-1.2 3.7L-2.4 3.3L-3.4 2.4L-4.1 1.3L-4.4 0.0L-4.3 -1.4L-3.8 -2.7L-2.8 -3.9L-1.5 -4.7L-0.0 -5.1L1.6 -4.9L3.1 -4.3L4.4 -3.2L5.3 -1.7L5.7 -0.0L5.5 1.8L4.8 3.5L3.6 4.9L1.9 5.9";
+const NARUTO = on => `<svg viewBox="-11.5 -11.5 23 23"><path d="${NARUTO_S}" fill="${on?"#fbf6e9":"#efe5d2"}" stroke="${on?"#8f857b":"#cdbd9f"}" stroke-width="1.3" stroke-linejoin="round"/><path d="${NARUTO_P}" fill="none" stroke="${on?"#b81f1b":"#d9cbb0"}" stroke-width="1.7" stroke-linecap="round"/></svg>`;
+const narutos = n => `<span class="nr">${[1,2,3,4,5].map(i=>NARUTO(i<=n)).join("")}</span>`;
+const BOWL = () => `<svg viewBox="0 0 200 180" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="ssRm2" width="16" height="16" patternUnits="userSpaceOnUse" y="104"><path d="M3 13V3h10v8H7V7h3" stroke="#b81f1b" stroke-width="2.6" fill="none" stroke-linecap="square"/></pattern><clipPath id="ssBody2"><path d="M20 94H180C176 136 146 156 100 156S24 136 20 94Z"/></clipPath></defs><g fill="none" stroke="#b81f1b" stroke-width="5" stroke-linecap="round"><path d="M40 40c-7-6 7-10 0-16s7-10 0-16"/><path d="M58 36c-7-6 7-10 0-16s7-10 0-16"/><path d="M76 40c-7-6 7-10 0-16s7-10 0-16"/></g><g stroke-linecap="round"><g stroke="#fffbf2" stroke-width="12"><path d="M100 36V86M111 36V86M122 36V86M133 36V86"/></g><g stroke="#b81f1b" stroke-width="7"><path d="M100 36V86M111 36V86M122 36V86M133 36V86"/></g><g stroke="#fffbf2" stroke-width="13"><path d="M84 50L190 42M84 64L190 60"/></g><g stroke="#b81f1b" stroke-width="8"><path d="M84 50L190 42M84 64L190 60"/></g></g><path d="M20 94H180C176 136 146 156 100 156S24 136 20 94Z" fill="#b81f1b"/><g clip-path="url(#ssBody2)"><rect x="0" y="103" width="200" height="22" fill="#fffbf2"/><rect x="0" y="106" width="200" height="16" fill="url(#ssRm2)"/></g><rect x="10" y="82" width="180" height="14" rx="7" fill="#b81f1b"/><path d="M76 152L71 168Q70 172 74 172H126Q130 172 129 168L124 152Z" fill="#b81f1b"/></svg>`;
+
+/* ---------- storage ---------- */
+const KEY = "susulog_v1";
+let data = [];
+try { data = JSON.parse(localStorage.getItem(KEY)) || JSON.parse(localStorage.getItem("menchou_v1")) || []; } catch(e){ data = []; }
+function save(){
+  try { localStorage.setItem(KEY, JSON.stringify(data)); return true; }
+  catch(e){ toast("保存容量がいっぱいです（写真を減らしてね）"); return false; }
+}
+
+/* ---------- utils ---------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function toast(m){ const t=$("#toast"); t.textContent=m; t.classList.add("on"); clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove("on"),1800); }
+const today = () => { const d=new Date(); d.setMinutes(d.getMinutes()-d.getTimezoneOffset()); return d.toISOString().slice(0,10); };
+const fmtDate = s => s ? s.replace(/-/g,".") : "";
+const ticketNo = d => "No." + String(data.indexOf(d)+1).padStart(3,"0");
+
+/* ---------- tabs ---------- */
+let editingId = null;
+function show(v){
+  document.querySelectorAll(".view").forEach(e=>e.classList.toggle("on", e.id==="v-"+v));
+  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on", b.dataset.v===v));
+  window.scrollTo({top:0});
+  if(v==="list") renderList();
+}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{ if(b.dataset.v==="add" && !editingId) resetForm(); show(b.dataset.v); });
+
+/* ---------- list ---------- */
+let filterG = "すべて";
+function renderList(){
+  $("#st-count").textContent = data.length;
+  $("#st-shop").textContent = new Set(data.map(d=>d.name.trim())).size;
+  $("#st-again").textContent = data.filter(d=>d.again).length;
+
+  const used = GENRES.filter(g => data.some(d=>d.genre===g));
+  const fl = ["すべて","また行きたい",...used];
+  if(!fl.includes(filterG)) filterG="すべて";
+  $("#filter").innerHTML = fl.map(g=>`<span class="chip ${g===filterG?"on":""}" data-g="${esc(g)}">${esc(g)}</span>`).join("");
+  $("#filter").querySelectorAll(".chip").forEach(c=>c.onclick=()=>{filterG=c.dataset.g;renderList();});
+  $("#filter").style.display = data.length ? "flex" : "none";
+
+  let items = [...data].sort((a,b)=> (b.date||"").localeCompare(a.date||"") || b.id-a.id);
+  if(filterG==="また行きたい") items = items.filter(d=>d.again);
+  else if(filterG!=="すべて") items = items.filter(d=>d.genre===filterG);
+
+  if(!data.length){
+    $("#list").innerHTML = `<div class="empty">${BOWL()}<p>まだ一杯もすすってない</p>
+      <div style="font-size:13px;margin-bottom:16px">食べたラーメンを食券にして残そう。</div>
+      <button class="btn" onclick="resetForm();show('add')">最初の一杯を記録する</button>
+      <div style="margin-top:12px"><button class="btn ghost" onclick="loadSample()">お試しデータを入れてみる</button></div></div>`;
+    return;
+  }
+  if(!items.length){ $("#list").innerHTML = `<div class="empty"><p style="font-size:16px">この条件の記録はまだありません</p></div>`; return; }
+
+  $("#list").innerHTML = items.map(d=>`
+    <div class="ticket ${d.again?"stamped":""}" data-id="${d.id}">
+      <div class="stub">
+        <div class="ph" style="${d.photo?`background-image:url(${d.photo})`:""}">${d.photo?"":BOWL()}</div>
+        <small>食券</small>
+      </div>
+      <div class="main">
+        <div class="top"><span>${ticketNo(d)}</span><span>${fmtDate(d.date)}</span></div>
+        <div class="nm">${esc(d.name)}</div>
+        ${d.menu?`<div class="menu">${esc(d.menu)}</div>`:""}
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">${d.genre?`<span class="tag">${esc(d.genre)}</span>`:""}${narutos(d.rates.total||0)}</div>
+        ${d.praise?`<div class="praise">「${esc(d.praise)}」</div>`:""}
+      </div>
+      ${d.again?'<div class="stamp">また<br>行く</div>':""}
+    </div>`).join("");
+  $("#list").querySelectorAll(".ticket").forEach(f=>f.onclick=()=>openDetail(+f.dataset.id));
+}
+
+/* ---------- detail ---------- */
+function openDetail(id){
+  const d = data.find(x=>x.id===id); if(!d) return;
+  $("#sheet").innerHTML = `
+    <div class="hero" style="${d.photo?`background-image:url(${d.photo})`:"background-color:var(--yellow)"}">${d.photo?"":BOWL("#fbf6e9","#b81f1b")}
+      <button class="close" onclick="closeModal()">✕</button></div>
+    <div class="body">
+      <div style="font-size:13px;display:flex;gap:8px;align-items:center;flex-wrap:wrap">${d.genre?`<span class="tag">${esc(d.genre)}</span>`:""}${fmtDate(d.date)}${d.again?` <span class="tag" style="background:var(--red)">また行きたい</span>`:""}</div>
+      <h3 class="nm">${esc(d.name)}</h3>
+      ${d.menu?`<div style="margin-top:2px;color:#6b5f52">${esc(d.menu)}</div>`:""}
+      <div class="card" style="margin-top:16px;padding:6px 14px">
+        ${RATES.map(([k,l])=>`<div class="rate-row"><span class="k">${l}</span>${narutos(d.rates[k]||0)}</div>`).join("")}
+      </div>
+      ${d.kata?`<div class="sec"><h4>麺のかたさ</h4><p>${esc(d.kata)}</p></div>`:""}
+      ${d.tops&&d.tops.length?`<div class="sec"><h4>トッピング</h4><div class="chips">${d.tops.map(t=>`<span class="chip on">${esc(t)}</span>`).join("")}</div></div>`:""}
+      ${d.praise?`<div class="sec" style="margin-top:24px"><div class="praise-box"><p>${esc(d.praise)}</p></div></div>`:""}
+      ${d.memo?`<div class="sec"><h4>メモ</h4><p>${esc(d.memo)}</p></div>`:""}
+      <div class="row-btn">
+        <button class="btn black" onclick="editItem(${d.id})">編集する</button>
+        <button class="btn ghost" onclick="askDelete(${d.id})">削除</button>
+      </div>
+    </div>`;
+  $("#modal").classList.add("on");
+}
+function closeModal(){ $("#modal").classList.remove("on"); }
+$("#modal").onclick = e => { if(e.target.id==="modal") closeModal(); };
+function askDelete(id){
+  $("#sheet").querySelector(".row-btn").innerHTML = `
+    <div style="width:100%"><p style="margin:0 0 10px;text-align:center;font-weight:700">この食券を捨てますか？</p>
+    <div style="display:flex;gap:10px"><button class="btn" style="flex:1" onclick="doDelete(${id})">捨てる</button>
+    <button class="btn ghost" style="flex:1" onclick="openDetail(${id})">やめる</button></div></div>`;
+}
+function doDelete(id){ data = data.filter(x=>x.id!==id); save(); closeModal(); renderList(); toast("削除しました"); }
+
+/* ---------- form ---------- */
+let form;
+function blank(){ return {photo:"",genre:"",kata:"",rates:{soup:0,men:0,gu:0,total:0},tops:[],again:false}; }
+
+function renderForm(){
+  $("#f-genre").innerHTML = GENRES.map(g=>`<span class="chip ${form.genre===g?"on":""}" data-v="${esc(g)}">${esc(g)}</span>`).join("");
+  $("#f-genre").querySelectorAll(".chip").forEach(c=>c.onclick=()=>{form.genre = form.genre===c.dataset.v?"":c.dataset.v; renderForm();});
+  $("#f-kata").innerHTML = KATA.map(g=>`<span class="chip ${form.kata===g?"on":""}" data-v="${g}">${g}</span>`).join("");
+  $("#f-kata").querySelectorAll(".chip").forEach(c=>c.onclick=()=>{form.kata = form.kata===c.dataset.v?"":c.dataset.v; renderForm();});
+  const all = [...TOPS, ...form.tops.filter(t=>!TOPS.includes(t))];
+  $("#f-top").innerHTML = all.map(t=>`<span class="chip ${form.tops.includes(t)?"on":""}" data-v="${esc(t)}">${esc(t)}</span>`).join("");
+  $("#f-top").querySelectorAll(".chip").forEach(c=>c.onclick=()=>{
+    const v=c.dataset.v; form.tops = form.tops.includes(v)? form.tops.filter(x=>x!==v) : [...form.tops,v]; renderForm();
+  });
+  $("#f-rates").innerHTML = RATES.map(([k,l])=>`<div class="rate-row"><span class="k">${l}</span><div class="rate" data-k="${k}">${
+    [1,2,3,4,5].map(n=>`<button type="button" data-n="${n}" aria-label="${n}">${NARUTO(form.rates[k]>=n)}</button>`).join("")}</div></div>`).join("");
+  $("#f-rates").querySelectorAll(".rate button").forEach(b=>b.onclick=()=>{
+    const k=b.parentNode.dataset.k, n=+b.dataset.n; form.rates[k] = form.rates[k]===n?0:n; renderForm();
+  });
+  $("#f-again").classList.toggle("on", form.again);
+  const pi=$("#photo-in"); pi.classList.toggle("has", !!form.photo); pi.style.backgroundImage = form.photo?`url(${form.photo})`:"";
+}
+function resetForm(){
+  editingId = null; form = blank();
+  ["#f-name","#f-menu","#f-praise","#f-memo","#f-top-new"].forEach(s=>$(s).value="");
+  $("#f-date").value = today(); $("#photo").value="";
+  $("#form-title").textContent="食券を発行"; $("#save").textContent="ずずっと記録する"; $("#cancel").style.display="none";
+  renderForm();
+}
+function editItem(id){
+  const d = data.find(x=>x.id===id); if(!d) return;
+  editingId = id; form = JSON.parse(JSON.stringify({...blank(),...d}));
+  $("#f-name").value=d.name||""; $("#f-menu").value=d.menu||""; $("#f-date").value=d.date||"";
+  $("#f-praise").value=d.praise||""; $("#f-memo").value=d.memo||"";
+  $("#form-title").textContent="食券を書き直す"; $("#save").textContent="上書きする"; $("#cancel").style.display="block";
+  renderForm(); closeModal(); show("add");
+}
+$("#cancel").onclick = ()=>{ resetForm(); show("list"); };
+$("#f-again").onclick = ()=>{ form.again=!form.again; renderForm(); };
+$("#f-top-add").onclick = ()=>{
+  const v=$("#f-top-new").value.trim(); if(!v) return;
+  if(!form.tops.includes(v)) form.tops.push(v); $("#f-top-new").value=""; renderForm();
+};
+$("#f-top-new").addEventListener("keydown", e=>{ if(e.key==="Enter"){ e.preventDefault(); $("#f-top-add").click(); } });
+
+$("#photo").onchange = e=>{
+  const file = e.target.files[0]; if(!file) return;
+  const img = new Image(), url = URL.createObjectURL(file);
+  img.onload = ()=>{
+    const max=640, s=Math.min(1, max/Math.max(img.width,img.height));
+    const c=document.createElement("canvas"); c.width=Math.round(img.width*s); c.height=Math.round(img.height*s);
+    c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+    form.photo = c.toDataURL("image/jpeg",0.72); URL.revokeObjectURL(url); renderForm();
+  };
+  img.src = url;
+};
+
+$("#save").onclick = ()=>{
+  const name = $("#f-name").value.trim();
+  if(!name){ toast("店名を入れてね"); $("#f-name").focus(); return; }
+  const rec = {
+    id: editingId || Date.now(), name, menu:$("#f-menu").value.trim(), date:$("#f-date").value,
+    genre:form.genre, kata:form.kata, rates:{...form.rates}, tops:[...form.tops],
+    praise:$("#f-praise").value.trim(), memo:$("#f-memo").value.trim(), again:form.again, photo:form.photo
+  };
+  const backup = data;
+  data = editingId ? data.map(x=>x.id===editingId?rec:x) : [...data, rec];
+  if(!save()){ data = backup; return; }
+  toast(editingId ? "書き直しました" : "ずずっと記録しました 🍜");
+  resetForm(); show("list");
+};
+
+/* ---------- zukan ---------- */
+let zCat = "すべて";
+function renderZukan(){
+  const cats = ["すべて",...new Set(ZUKAN.map(z=>z.c))];
+  $("#z-filter").innerHTML = cats.map(c=>`<span class="chip ${c===zCat?"on":""}" data-c="${c}">${c}</span>`).join("");
+  $("#z-filter").querySelectorAll(".chip").forEach(c=>c.onclick=()=>{zCat=c.dataset.c;renderZukan();});
+  const q = $("#z-search").value.trim();
+  const list = ZUKAN.filter(z=>(zCat==="すべて"||z.c===zCat) && (!q || (z.t+z.r+z.d).includes(q)));
+  $("#zukan").innerHTML = list.length ? list.map(z=>`
+    <div class="term"><div class="th"><span class="t">${z.t}</span><span class="r">${z.r}</span><span class="c">${z.c}</span></div>
+    <p>${z.d}</p>${z.tip?`<div class="tip"><b>宜</b><span>${z.tip}</span></div>`:""}<div class="pad"></div></div>`).join("")
+    : `<div class="empty"><p style="font-size:16px">見つかりませんでした</p></div>`;
+}
+$("#z-search").oninput = renderZukan;
+
+/* ---------- sample ---------- */
+function loadSample(){
+  const t = Date.now();
+  data = [
+    {id:t+1,name:"煮干し中華 しずく",menu:"濃厚煮干しそば",date:"2026-11-20",genre:"魚介・煮干し",kata:"",rates:{soup:5,men:3,gu:3,total:4},tops:["ネギ","岩のり"],praise:"煮干しの苦みがクセになる。",memo:"",again:true,photo:""},
+    {id:t+2,name:"横浜家系 すすり家",menu:"ラーメン並",date:"2026-12-01",genre:"家系",kata:"カタメ",rates:{soup:4,men:5,gu:3,total:4},tops:["ほうれん草","海苔","チャーシュー"],praise:"麺カタメが正解だった。海苔をスープに浸してご飯を巻くのが最高。",memo:"味濃いめ・油少なめが自分の好みかも。",again:false,photo:""},
+    {id:t+3,name:"らーめん 赤提灯",menu:"特製醤油らーめん",date:today(),genre:"醤油",kata:"普通",rates:{soup:5,men:4,gu:4,total:5},tops:["チャーシュー","味玉","メンマ","ネギ"],praise:"一口目の醤油の香りがふわっと来る。味玉の黄身がちょうどいいとろとろ具合。",memo:"次は塩も食べてみたい。",again:true,photo:""},
+  ];
+  save(); renderList(); toast("お試しデータを入れました");
+}
+
+/* ---------- init ---------- */
+resetForm(); renderList(); renderZukan();
+</script>
+</body>
+</html>
